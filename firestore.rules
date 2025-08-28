@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Institution registration requests - allow anyone to create, admin to read/update
+    match /institutions/{institutionId} {
+      // Allow anyone to create new institution registration requests
+      allow create: if true;
+      
+      // For now, allow read access to all for demo purposes
+      // In production, you'd want authentication-based rules
+      allow read, update, delete: if true;
+    }
+    
+    // Admin configuration - read-only for now
+    match /admin_config/{configId} {
+      allow read: if true;
+      allow write: if false; // Prevent accidental writes
+    }
+  }
+}
